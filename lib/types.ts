@@ -47,6 +47,10 @@ export type Prediction = {
   updated_at: string;
 };
 
+export type PredictionWithMatch = Prediction & {
+  match: Match;
+};
+
 export type LeaderboardEntry = Pick<
   Profile,
   "id" | "username" | "display_name" | "avatar_url" | "favorite_team" | "total_points" | "rank"
