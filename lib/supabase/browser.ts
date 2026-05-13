@@ -4,12 +4,12 @@ import {
 } from "@supabase/supabase-js";
 import { getSupabasePublishableKey, getSupabaseUrl } from "@/lib/supabase/env";
 
-let browserClient: SupabaseClient<any> | undefined;
+let browserClient: SupabaseClient | undefined;
 
 export function createClient() {
   if (browserClient) return browserClient;
 
-  browserClient = createBrowserSupabaseClient<any>(getSupabaseUrl(), getSupabasePublishableKey(), {
+  browserClient = createBrowserSupabaseClient(getSupabaseUrl(), getSupabasePublishableKey(), {
     auth: {
       autoRefreshToken: true,
       detectSessionInUrl: true,
