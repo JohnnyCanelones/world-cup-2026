@@ -51,6 +51,7 @@ function AuthCallbackContent() {
         );
       }
 
+      window.dispatchEvent(new Event("worldcup-auth-change"));
       router.replace("/matches");
     }
 

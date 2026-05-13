@@ -4,28 +4,32 @@ import Link from "next/link";
 import { LogOut, UserRound } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { useStoredAuthSession } from "@/hooks/use-stored-auth-session";
 import { useCurrentProfile } from "@/hooks/use-profile";
+import { AUTH_STORAGE_KEY } from "@/lib/auth-storage";
 import { createClient } from "@/lib/supabase/browser";
 import { getInitials } from "@/lib/utils";
 
 export function AuthMenu() {
   const router = useRouter();
-  const profile = useCurrentProfile();
+  const { hasSession, ready } = useStoredAuthSession();
+  const profile = useCurrentProfile({ enabled: ready && hasSession });
 
   async function signOut() {
     const supabase = createClient();
     await supabase.auth.signOut();
-    window.localStorage.removeItem("worldcup-2026-auth");
+    window.localStorage.removeItem(AUTH_STORAGE_KEY);
+    window.dispatchEvent(new Event("worldcup-auth-change"));
     await profile.refetch();
     router.refresh();
     router.push("/login");
   }
 
-  if (profile.isLoading) {
+  if (!ready) {
     return <div className="h-10 w-28 animate-pulse rounded-md bg-white/10" aria-hidden="true" />;
   }
 
-  if (!profile.data) {
+  if (!hasSession || !profile.data) {
     return (
       <Link
         href="/login"
@@ -55,9 +59,10 @@ export function AuthMenu() {
 }
 
 export function MobileProfileLink() {
-  const profile = useCurrentProfile();
+  const { hasSession } = useStoredAuthSession();
+  const profile = useCurrentProfile({ enabled: hasSession });
 
-  if (!profile.data) return null;
+  if (!hasSession || !profile.data) return null;
 
   return (
     <Link href="/profile" className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-300">

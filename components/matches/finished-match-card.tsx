@@ -13,8 +13,8 @@ type FinishedMatchCardProps = {
 
 export function FinishedMatchCard({ match, prediction }: FinishedMatchCardProps) {
   return (
-    <Card className="relative overflow-hidden p-4">
-      <div className="absolute right-3 top-3 rounded-lg border border-white/10 bg-surface-900/95 px-3 py-2 text-right shadow-xl">
+    <Card className="relative overflow-hidden p-3 sm:p-4">
+      <div className="mb-4 rounded-lg border border-white/10 bg-surface-900/95 px-3 py-2 text-left shadow-xl sm:absolute sm:right-3 sm:top-3 sm:mb-0 sm:text-right">
         <p className="text-xs font-bold uppercase text-zinc-500">Tu predicción</p>
         {prediction ? (
           <>
@@ -28,7 +28,7 @@ export function FinishedMatchCard({ match, prediction }: FinishedMatchCardProps)
         )}
       </div>
 
-      <div className="pr-32">
+      <div className="min-w-0 sm:pr-32">
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <StatusPill tone="green">Finalizado</StatusPill>
           <span className="text-xs font-bold uppercase text-neon-400">{formatStage(match.stage)}</span>
@@ -36,14 +36,14 @@ export function FinishedMatchCard({ match, prediction }: FinishedMatchCardProps)
         <p className="text-sm text-zinc-400">{formatKickoff(match.kickoff_at)}</p>
       </div>
 
-      <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+      <div className="mt-5 grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-3">
         <TeamResult
           code={match.home_team.fifa_code}
           flagUrl={match.home_team.flag_url}
           name={match.home_team.name}
           score={match.home_score}
         />
-        <span className="text-sm font-black text-zinc-500">vs</span>
+        <span className="text-xs font-black text-zinc-500 sm:text-sm">vs</span>
         <TeamResult
           code={match.away_team.fifa_code}
           flagUrl={match.away_team.flag_url}
@@ -81,11 +81,11 @@ function TeamResult({
   align?: "left" | "right";
 }) {
   return (
-    <div className={align === "right" ? "text-right" : undefined}>
+    <div className={`min-w-0 ${align === "right" ? "text-right" : ""}`}>
       <p className="truncate text-sm font-semibold text-zinc-300">{name}</p>
-      <div className={`mt-2 flex items-center gap-2 ${align === "right" ? "justify-end" : ""}`}>
+      <div className={`mt-2 flex min-w-0 items-center gap-1.5 sm:gap-2 ${align === "right" ? "justify-end" : ""}`}>
         {align === "left" ? <TeamFlag code={code} flagUrl={flagUrl} /> : null}
-        <span className="text-4xl font-black text-white">{score ?? "-"}</span>
+        <span className="text-2xl font-black text-white sm:text-4xl">{score ?? "-"}</span>
         {align === "right" ? <TeamFlag code={code} flagUrl={flagUrl} /> : null}
       </div>
     </div>
@@ -94,7 +94,7 @@ function TeamResult({
 
 function TeamFlag({ code, flagUrl }: { code: string; flagUrl?: string | null }) {
   return (
-    <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-md bg-white/10 text-xs font-black">
+    <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-md bg-white/10 text-xs font-black sm:h-10 sm:w-10">
       {flagUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={flagUrl} alt="" className="h-full w-full object-contain p-1" loading="lazy" />

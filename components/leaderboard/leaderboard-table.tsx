@@ -26,7 +26,7 @@ export function LeaderboardTable() {
   }
 
   return (
-    <div className="space-y-3">
+    <div className="min-w-0 space-y-3">
       {leaderboard.data?.map((entry, index) => (
         <m.div
           key={entry.id}
@@ -34,7 +34,7 @@ export function LeaderboardTable() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: index * 0.03 }}
         >
-          <Card className="grid grid-cols-[auto_1fr_auto] items-center gap-3 p-3">
+          <Card className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 p-3 sm:gap-3">
             <div className="grid h-12 w-12 place-items-center rounded-md bg-white/10 font-black">
               {entry.rank && entry.rank <= 3 ? <Medal aria-hidden className="h-5 w-5 text-neon-400" /> : entry.rank}
             </div>

@@ -2,6 +2,7 @@ import {
   createClient as createBrowserSupabaseClient,
   type SupabaseClient
 } from "@supabase/supabase-js";
+import { AUTH_STORAGE_KEY } from "@/lib/auth-storage";
 import { getSupabasePublishableKey, getSupabaseUrl } from "@/lib/supabase/env";
 
 let browserClient: SupabaseClient | undefined;
@@ -15,7 +16,7 @@ export function createClient() {
       detectSessionInUrl: true,
       persistSession: true,
       storage: typeof window !== "undefined" ? window.localStorage : undefined,
-      storageKey: "worldcup-2026-auth"
+      storageKey: AUTH_STORAGE_KEY
     }
   });
 

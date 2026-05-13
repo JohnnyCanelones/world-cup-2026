@@ -1,7 +1,11 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { getMyPredictions, upsertPrediction } from "@/lib/services/predictions";
+import {
+  getMyPredictions,
+  getMyPredictionsWithMatches,
+  upsertPrediction
+} from "@/lib/services/predictions";
 import type { Prediction } from "@/lib/types";
 import type { PredictionInput } from "@/lib/validations/prediction";
 
@@ -9,6 +13,14 @@ export function useMyPredictions() {
   return useQuery({
     queryKey: ["predictions", "me"],
     queryFn: getMyPredictions,
+    staleTime: 30_000
+  });
+}
+
+export function useMyPredictionsWithMatches() {
+  return useQuery({
+    queryKey: ["predictions", "me", "with-matches"],
+    queryFn: getMyPredictionsWithMatches,
     staleTime: 30_000
   });
 }
@@ -43,6 +55,7 @@ export function useUpsertPrediction() {
     },
     onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: ["predictions", "me"] });
+      void queryClient.invalidateQueries({ queryKey: ["predictions", "me", "with-matches"] });
       void queryClient.invalidateQueries({ queryKey: ["leaderboard"] });
     }
   });

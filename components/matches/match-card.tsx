@@ -39,15 +39,16 @@ export function MatchCard({ match, prediction }: MatchCardProps) {
 
   return (
     <m.article
+      className="min-w-0 max-w-full"
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28 }}
     >
-      <Card className="p-4">
-        <div className="mb-4 flex items-start justify-between gap-3">
-          <div>
+      <Card className="p-3 sm:p-4">
+        <div className="mb-4 flex min-w-0 items-start justify-between gap-3">
+          <div className="min-w-0">
             <div className="text-xs font-bold uppercase text-neon-400">{formatStage(match.stage)}</div>
-            <h3 className="mt-1 text-lg font-black text-white">
+            <h3 className="mt-1 break-words text-base font-black text-white sm:text-lg">
               {match.home_team.name} vs {match.away_team.name}
             </h3>
             <p className="mt-1 flex items-center gap-1.5 text-sm text-zinc-400">
@@ -59,7 +60,7 @@ export function MatchCard({ match, prediction }: MatchCardProps) {
           <StatusPill tone={statusTone}>{locked ? "Bloqueado" : getMatchStatusLabel(match.status)}</StatusPill>
         </div>
 
-        <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-3">
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-1.5 sm:gap-3">
           <ScoreInput
             label={match.home_team.fifa_code}
             flagUrl={match.home_team.flag_url}
@@ -68,7 +69,7 @@ export function MatchCard({ match, prediction }: MatchCardProps) {
             disabled={locked || mutation.isPending}
             onChange={setHomeScore}
           />
-          <span className="pb-3 text-sm font-bold text-zinc-500">vs</span>
+          <span className="pb-3 text-xs font-bold text-zinc-500 sm:text-sm">vs</span>
           <ScoreInput
             label={match.away_team.fifa_code}
             flagUrl={match.away_team.flag_url}
@@ -79,7 +80,7 @@ export function MatchCard({ match, prediction }: MatchCardProps) {
           />
         </div>
 
-        <div className="mt-4 flex items-center justify-between gap-3">
+        <div className="mt-4 flex min-w-0 items-center justify-between gap-3">
           <PredictionStatus prediction={prediction} pending={mutation.isPending} />
           <Button
             size="sm"
@@ -144,9 +145,9 @@ function ScoreInput({
   onChange: (value: number) => void;
 }) {
   return (
-    <label className="block">
+    <label className="block min-w-0">
       <span className="mb-2 block truncate text-sm font-semibold text-zinc-300">{teamName}</span>
-      <div className="flex items-center gap-2">
+      <div className="grid min-w-0 grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-2">
         <TeamFlag code={label} flagUrl={flagUrl} />
         <Input
           aria-label={`Marcador pronosticado para ${teamName}`}
@@ -156,7 +157,7 @@ function ScoreInput({
           value={value}
           disabled={disabled}
           onChange={(event) => onChange(Number(event.target.value))}
-          className="text-center text-lg font-black"
+          className="min-w-0 text-center text-lg font-black"
         />
       </div>
     </label>

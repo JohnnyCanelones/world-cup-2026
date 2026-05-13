@@ -8,14 +8,14 @@ import { Card } from "@/components/ui/card";
 export default function HomePage() {
   return (
     <AppShell>
-      <section className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-        <div className="space-y-5">
-          <div className="rounded-lg border border-white/10 bg-[linear-gradient(135deg,rgba(24,201,122,0.18),rgba(255,255,255,0.06))] p-5 md:p-8">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-bold text-neon-400">
+      <section className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start">
+        <div className="min-w-0 space-y-5">
+          <div className="min-w-0 max-w-full rounded-lg border border-white/10 bg-[linear-gradient(135deg,rgba(24,201,122,0.18),rgba(255,255,255,0.06))] p-4 sm:p-5 md:p-8">
+            <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-neon-400 sm:text-sm">
               <Sparkles aria-hidden className="h-4 w-4" />
-              Predicciones del Mundial 2026
+              <span className="truncate">Predicciones del Mundial 2026</span>
             </div>
-            <h1 className="max-w-2xl text-balance text-4xl font-black text-white md:text-6xl">
+            <h1 className="max-w-2xl break-words text-balance text-3xl font-black leading-tight text-white sm:text-4xl md:text-6xl">
               Pronostica cada partido. Sube en el ranking. Comparte tu puesto.
             </h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-zinc-300">
