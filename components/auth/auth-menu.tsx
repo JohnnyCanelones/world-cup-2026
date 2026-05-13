@@ -15,6 +15,7 @@ export function AuthMenu() {
   async function signOut() {
     const supabase = createClient();
     await supabase.auth.signOut();
+    window.localStorage.removeItem("worldcup-2026-auth");
     await profile.refetch();
     router.refresh();
     router.push("/login");
