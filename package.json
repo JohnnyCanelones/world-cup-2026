@@ -9,7 +9,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "sync:matches": "tsx scripts/sync-matches.ts",
-    "score:matches": "tsx scripts/score-finished-matches.ts"
+    "score:matches": "tsx scripts/score-finished-matches.ts",
+    "test:pd-matches": "tsx scripts/test-pd-matches.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",

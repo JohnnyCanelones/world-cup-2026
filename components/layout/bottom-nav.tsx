@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, CalendarDays, Shield, Trophy, UserRound } from "lucide-react";
+import { BarChart3, CalendarCheck, CalendarDays, Trophy, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const items = [
   { href: "/", label: "Inicio", icon: Trophy },
   { href: "/matches", label: "Partidos", icon: CalendarDays },
+  { href: "/matches/finished", label: "Finales", icon: CalendarCheck },
   { href: "/leaderboard", label: "Ranking", icon: BarChart3 },
-  { href: "/profile", label: "Perfil", icon: UserRound },
-  { href: "/admin", label: "Admin", icon: Shield }
+  { href: "/profile", label: "Perfil", icon: UserRound }
 ];
 
 export function BottomNav() {

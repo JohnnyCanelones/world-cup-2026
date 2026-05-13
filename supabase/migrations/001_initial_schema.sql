@@ -119,8 +119,8 @@ declare
   lock_time timestamptz;
 begin
   select locked_at into lock_time from public.matches where id = new.match_id;
-  if lock_time <= now() then
-    raise exception 'Predictions are locked for this match';
+  if lock_time - interval '3 minutes' <= now() then
+    raise exception 'Predictions are locked 3 minutes before kickoff';
   end if;
   return new;
 end;
