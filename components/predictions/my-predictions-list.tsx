@@ -51,8 +51,8 @@ export function MyPredictionsList() {
   const totalPoints = predictions.data.reduce((sum, prediction) => sum + prediction.points_awarded, 0);
 
   return (
-    <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-3">
+    <div className="min-w-0 space-y-4">
+      <div className="grid min-w-0 gap-3 sm:grid-cols-3">
         <SummaryCard label="Predicciones" value={predictions.data.length} />
         <SummaryCard label="Puntos ganados" value={totalPoints} />
         <SummaryCard
@@ -61,12 +61,12 @@ export function MyPredictionsList() {
         />
       </div>
 
-      <div className="grid gap-3">
+      <div className="grid min-w-0 gap-3">
         {predictions.data.map((prediction) => {
           const locked = new Date(prediction.match.locked_at).getTime() <= Date.now();
 
           return (
-            <Card key={prediction.id} className="p-4">
+            <Card key={prediction.id} className="p-3 sm:p-4">
               <div className="mb-4 flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="mb-1 flex flex-wrap items-center gap-2">
@@ -91,15 +91,17 @@ export function MyPredictionsList() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-lg bg-white/[0.05] p-3">
+              <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 rounded-lg bg-white/[0.05] p-2 sm:gap-3 sm:p-3">
                 <TeamScore
                   code={prediction.match.home_team.fifa_code}
+                  flagUrl={prediction.match.home_team.flag_url}
                   name={prediction.match.home_team.name}
                   score={prediction.home_score}
                 />
-                <span className="text-sm font-black text-zinc-500">vs</span>
+                <span className="text-xs font-black text-zinc-500 sm:text-sm">vs</span>
                 <TeamScore
                   code={prediction.match.away_team.fifa_code}
+                  flagUrl={prediction.match.away_team.flag_url}
                   name={prediction.match.away_team.name}
                   score={prediction.away_score}
                 />
@@ -128,15 +130,38 @@ function SummaryCard({ label, value }: { label: string; value: number }) {
   );
 }
 
-function TeamScore({ code, name, score }: { code: string; name: string; score: number }) {
+function TeamScore({
+  code,
+  flagUrl,
+  name,
+  score
+}: {
+  code: string;
+  flagUrl?: string | null;
+  name: string;
+  score: number;
+}) {
   return (
     <div className="min-w-0">
       <p className="truncate text-sm font-semibold text-zinc-300">{name}</p>
-      <div className="mt-2 flex items-center gap-2">
-        <span className="grid h-9 w-10 place-items-center rounded-md bg-white/10 text-xs font-black">{code}</span>
-        <span className="text-3xl font-black text-white">{score}</span>
+      <div className="mt-2 grid min-w-0 grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-2">
+        <TeamFlag code={code} flagUrl={flagUrl} />
+        <span className="text-2xl font-black text-white sm:text-3xl">{score}</span>
       </div>
     </div>
+  );
+}
+
+function TeamFlag({ code, flagUrl }: { code: string; flagUrl?: string | null }) {
+  return (
+    <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-md bg-white/10 text-xs font-black sm:h-10 sm:w-10">
+      {flagUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={flagUrl} alt="" className="h-full w-full object-contain p-1" loading="lazy" />
+      ) : (
+        code
+      )}
+    </span>
   );
 }
 

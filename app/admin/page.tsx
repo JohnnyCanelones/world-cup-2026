@@ -22,7 +22,7 @@ export default async function AdminPage() {
   return (
     <AppShell>
       <div className="mb-5">
-        <h1 className="text-3xl font-black text-white">Administración</h1>
+        <h1 className="break-words text-3xl font-black text-white">Administración</h1>
         <p className="mt-2 text-zinc-400">Sincronización de partidos, cierres y operaciones de puntaje.</p>
       </div>
       <AdminDashboard />

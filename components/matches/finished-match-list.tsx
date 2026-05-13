@@ -11,7 +11,7 @@ export function FinishedMatchList() {
 
   if (matches.isLoading || predictions.isLoading) {
     return (
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid min-w-0 gap-4 md:grid-cols-2">
         {Array.from({ length: 6 }).map((_, index) => (
           <MatchSkeleton key={index} />
         ))}
@@ -34,7 +34,7 @@ export function FinishedMatchList() {
   const byMatch = new Map(predictions.data?.map((prediction) => [prediction.match_id, prediction]));
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid min-w-0 gap-4 md:grid-cols-2">
       {matches.data.map((match) => (
         <FinishedMatchCard key={match.id} match={match} prediction={byMatch.get(match.id)} />
       ))}

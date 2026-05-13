@@ -12,7 +12,7 @@ export function MatchSkeleton() {
         </div>
         <Skeleton className="h-7 w-20 rounded-full" />
       </div>
-      <div className="mt-6 grid grid-cols-[1fr_auto_1fr] gap-3">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 sm:gap-3">
         <Skeleton className="h-20" />
         <Skeleton className="mt-10 h-4 w-5" />
         <Skeleton className="h-20" />

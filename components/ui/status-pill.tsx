@@ -8,7 +8,7 @@ type StatusPillProps = {
 export function StatusPill({ children, tone = "neutral" }: StatusPillProps) {
   return (
     <span
-      className={cn("inline-flex rounded-full px-2.5 py-1 text-xs font-bold uppercase tracking-wide", {
+      className={cn("inline-flex shrink-0 rounded-full px-2.5 py-1 text-xs font-bold uppercase tracking-wide", {
         "bg-neon-500/[0.15] text-neon-400": tone === "green",
         "bg-amber-400/[0.15] text-amber-200": tone === "amber",
         "bg-sky-400/[0.15] text-sky-200": tone === "blue",
