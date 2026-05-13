@@ -26,6 +26,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Link href="/predictions" className={navLinkClass}>
               Mis predicciones
             </Link>
+            <Link href="/matches/finished" className={navLinkClass}>
+              Finalizados
+            </Link>
             <Link href="/leaderboard" className={navLinkClass}>
               Ranking
             </Link>

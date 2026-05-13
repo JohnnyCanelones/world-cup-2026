@@ -1,13 +1,15 @@
 "use client";
 
 import { m } from "framer-motion";
-import { Clock, Lock, Save } from "lucide-react";
-import { useMemo, useState } from "react";
+import { CheckCircle2, Clock, Lock, Save } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { StatusPill } from "@/components/ui/status-pill";
+import { useNow } from "@/hooks/use-now";
 import { useUpsertPrediction } from "@/hooks/use-predictions";
+import { isPredictionLocked } from "@/lib/prediction-lock";
 import type { Match, Prediction } from "@/lib/types";
 import { formatKickoff, formatStage } from "@/lib/utils";
 
@@ -17,10 +19,17 @@ type MatchCardProps = {
 };
 
 export function MatchCard({ match, prediction }: MatchCardProps) {
-  const locked = new Date(match.locked_at).getTime() <= Date.now();
+  const now = useNow();
+  const locked = isPredictionLocked(match.locked_at, now);
   const mutation = useUpsertPrediction();
-  const [homeScore, setHomeScore] = useState(prediction?.home_score ?? 1);
-  const [awayScore, setAwayScore] = useState(prediction?.away_score ?? 1);
+  const [homeScore, setHomeScore] = useState(prediction?.home_score ?? 0);
+  const [awayScore, setAwayScore] = useState(prediction?.away_score ?? 0);
+
+  useEffect(() => {
+    if (!prediction) return;
+    setHomeScore(prediction.home_score);
+    setAwayScore(prediction.away_score);
+  }, [prediction]);
 
   const statusTone = useMemo(() => {
     if (match.status === "finished") return "green";
@@ -53,6 +62,7 @@ export function MatchCard({ match, prediction }: MatchCardProps) {
         <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-3">
           <ScoreInput
             label={match.home_team.fifa_code}
+            flagUrl={match.home_team.flag_url}
             teamName={match.home_team.name}
             value={homeScore}
             disabled={locked || mutation.isPending}
@@ -61,6 +71,7 @@ export function MatchCard({ match, prediction }: MatchCardProps) {
           <span className="pb-3 text-sm font-bold text-zinc-500">vs</span>
           <ScoreInput
             label={match.away_team.fifa_code}
+            flagUrl={match.away_team.flag_url}
             teamName={match.away_team.name}
             value={awayScore}
             disabled={locked || mutation.isPending}
@@ -69,9 +80,7 @@ export function MatchCard({ match, prediction }: MatchCardProps) {
         </div>
 
         <div className="mt-4 flex items-center justify-between gap-3">
-          <div className="text-sm text-zinc-400">
-            {prediction ? `${prediction.points_awarded} pts ganados` : "Haz tu pronóstico"}
-          </div>
+          <PredictionStatus prediction={prediction} pending={mutation.isPending} />
           <Button
             size="sm"
             disabled={locked || mutation.isPending}
@@ -97,14 +106,38 @@ export function MatchCard({ match, prediction }: MatchCardProps) {
   );
 }
 
+function PredictionStatus({ prediction, pending }: { prediction?: Prediction; pending: boolean }) {
+  if (pending) {
+    return <div className="text-sm font-semibold text-zinc-300">Guardando predicción...</div>;
+  }
+
+  if (!prediction) {
+    return <div className="text-sm text-zinc-400">Haz tu pronóstico</div>;
+  }
+
+  return (
+    <div className="flex min-w-0 items-center gap-2 text-sm">
+      <CheckCircle2 aria-hidden className="h-4 w-4 shrink-0 text-neon-400" />
+      <div className="min-w-0">
+        <p className="font-bold text-neon-400">Ya predijiste</p>
+        <p className="truncate text-zinc-300">
+          {prediction.home_score} - {prediction.away_score}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function ScoreInput({
   label,
+  flagUrl,
   teamName,
   value,
   disabled,
   onChange
 }: {
   label: string;
+  flagUrl?: string | null;
   teamName: string;
   value: number;
   disabled: boolean;
@@ -114,9 +147,7 @@ function ScoreInput({
     <label className="block">
       <span className="mb-2 block truncate text-sm font-semibold text-zinc-300">{teamName}</span>
       <div className="flex items-center gap-2">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-white/10 text-xs font-black">
-          {label}
-        </span>
+        <TeamFlag code={label} flagUrl={flagUrl} />
         <Input
           aria-label={`Marcador pronosticado para ${teamName}`}
           type="number"
@@ -129,6 +160,19 @@ function ScoreInput({
         />
       </div>
     </label>
+  );
+}
+
+function TeamFlag({ code, flagUrl }: { code: string; flagUrl?: string | null }) {
+  return (
+    <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-md bg-white/10 text-xs font-black">
+      {flagUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={flagUrl} alt="" className="h-full w-full object-contain p-1" loading="lazy" />
+      ) : (
+        code
+      )}
+    </span>
   );
 }
 

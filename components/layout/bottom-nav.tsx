@@ -9,6 +9,7 @@ const items = [
   { href: "/", label: "Inicio", icon: Trophy },
   { href: "/matches", label: "Partidos", icon: CalendarDays },
   { href: "/predictions", label: "Mis picks", icon: CalendarCheck },
+  { href: "/matches/finished", label: "Finales", icon: CalendarCheck },
   { href: "/leaderboard", label: "Ranking", icon: BarChart3 },
   { href: "/profile", label: "Perfil", icon: UserRound }
 ];

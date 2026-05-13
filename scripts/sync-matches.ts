@@ -19,7 +19,7 @@ async function main() {
   if (!url || !serviceKey || !source) {
     throw new Error("Missing NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY, or MATCH_SYNC_SOURCE");
   }
-  console.log(url, serviceKey, source);
+
   const supabase = createClient(url, serviceKey, { auth: { persistSession: false } });
 
   const { error: connectionError } = await supabase.from("teams").select("id").limit(1);

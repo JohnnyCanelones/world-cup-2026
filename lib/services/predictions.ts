@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/browser";
+import { isPredictionLocked } from "@/lib/prediction-lock";
 import { predictionSchema, type PredictionInput } from "@/lib/validations/prediction";
 import type { Prediction, PredictionWithMatch } from "@/lib/types";
 
@@ -50,7 +51,7 @@ export async function upsertPrediction(input: PredictionInput) {
     .single();
 
   if (matchError) throw matchError;
-  if (new Date(match.locked_at).getTime() <= Date.now()) {
+  if (isPredictionLocked(match.locked_at)) {
     throw new Error("Las predicciones de este partido ya están bloqueadas.");
   }
 
