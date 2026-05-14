@@ -9,7 +9,10 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "sync:matches": "tsx scripts/sync-matches.ts",
-    "score:matches": "tsx scripts/score-finished-matches.ts",
+    "score:matches": "tsx scripts/score-matches.ts",
+    "score:test-matches": "SCORE_MATCH_EXTERNAL_ID_PREFIX=PD: tsx scripts/score-matches.ts",
+    "recalculate:points": "tsx scripts/score-matches.ts",
+    "recalculate:test-points": "SCORE_MATCH_EXTERNAL_ID_PREFIX=PD: tsx scripts/score-matches.ts",
     "test:pd-matches": "tsx scripts/test-pd-matches.ts"
   },
   "dependencies": {
