@@ -1,0 +1,12 @@
+{
+    "crons": [
+      {
+        "path": "/api/cron/sync-matches",
+        "schedule": "0 8,20 * * *"
+      },
+      {
+        "path": "/api/cron/recalculate-points",
+        "schedule": "15 8,20 * * *"
+      }
+    ]
+  }
