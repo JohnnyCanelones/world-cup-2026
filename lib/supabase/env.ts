@@ -17,7 +17,6 @@ export function getSupabasePublishableKey() {
 }
 
 export function getSupabaseSecretKey() {
-  console.log(process.env.SUPABASE_SECRET_KEY);
   const key = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!key) {
